@@ -57,7 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Link handling is JavaScript-side only. With the Adjust affiliate, `shouldProcess` is `true` for URLs that have an `adj_t` parameter, which differs from the core plugin.
 - The web platform is not supported.
-- Device-level end-to-end tests are pending: deferred links, Universal Links and App Links, cold and warm start, Adjust session tracking and the Android first-resume forwarding, ATT, SKAN, and purchase verification.
+- On 2026-11-12 the plugin was tested on a physical iPhone 13 Pro Max: it started and returned attribution and the Adjust device ID. The SKAN update (`adjustUpdateSkanConversionValue`) timed out because the example app does not include StoreKit. Link handling was not tested with this plugin on a device (the core-plugin link tests do not cover it), and Android was only tested on an emulator.
+- Still unverified on a device: deferred links, Universal Links and App Links, cold and warm start, Adjust session tracking and the Android first-resume forwarding, ATT, purchase verification, and SKAN (the attempt timed out).
 - The iOS bridge has not been compiled: it was written on a Linux machine without the iOS SDK. The Swift files were only syntax-parsed, and the mapping unit tests ran on Linux. An Xcode build, including whether `Tapp`, `TappNetworking`, and `TappAdjust` can be imported together, is pending.
 - Android native callbacks may never fire: in `Tapp-Adjust`, `runAdjustCall` swallows local exceptions and skips the callback, and the adapter returns without a callback when no Adjust service is resolved. This is native behavior; the plugin adds no timeout. The Adjust SDK itself might also not invoke a callback in some conditions on either platform; this has not been observed or tested.
 - With CocoaPods, the `AdjustSignature` pod is not pinned by this plugin and floats within `~> 3.18`. A CocoaPods build has not been run.
