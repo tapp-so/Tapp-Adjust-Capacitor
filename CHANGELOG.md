@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Bumped the iOS native pins to Tapp `1.1.25` and Tapp-Adjust `1.1.28` for Swift Package Manager and CocoaPods. Tapp-Networking remains at `1.1.7`, and Adjust remains at `5.0.1`.
+- Bumped the iOS native pins to Tapp `1.1.25` and Tapp-Adjust `1.1.29` for Swift Package Manager and CocoaPods. Tapp-Networking remains at `1.1.7`.
+- Bumped the Adjust iOS SDK from `5.0.1` to `5.8.2`, and the Adjust signature SDK from `3.47.0` to `5.8.0`, which Adjust `5.8.2` requires. Android is unchanged (`adjust-android` `5.0.0`, signature `3.47.0`).
 - CocoaPods only: these versions are published only to the `tapp-so/Specs` repo. Apps must add `source 'https://github.com/tapp-so/Specs.git'` followed by `source 'https://cdn.cocoapods.org/'` to their Podfile. Swift Package Manager apps need no change.
 
 ### Fixed

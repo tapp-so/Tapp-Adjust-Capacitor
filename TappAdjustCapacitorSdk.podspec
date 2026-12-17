@@ -16,8 +16,8 @@ Pod::Spec.new do |s|
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor'
   s.dependency 'Tapp', '= 1.1.25'
-  s.dependency 'Tapp-Adjust', '= 1.1.28'
-  s.dependency 'Adjust', '= 5.0.1'
+  s.dependency 'Tapp-Adjust', '= 1.1.29'
+  s.dependency 'Adjust', '= 5.8.2'
   s.dependency 'Tapp-Networking', '= 1.1.7'
   s.swift_version = '5.9'
 end
