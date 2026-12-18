@@ -78,6 +78,15 @@ The plugin supports both Swift Package Manager (SPM) and CocoaPods:
 
 SPM is the default for new Capacitor 8 apps and is the recommended path. The CocoaPods trunk becomes read-only on 2 December 2026, so prefer SPM for new integrations and when you upgrade an existing app.
 
+With CocoaPods, add the Tapp specs source at the top of `ios/App/Podfile`, before the CocoaPods CDN:
+
+```ruby
+source 'https://github.com/tapp-so/Specs.git'   # must come first
+source 'https://cdn.cocoapods.org/'
+```
+
+CocoaPods trunk is read-only since December 2026, so `Tapp` `1.1.25` and later are published only to [tapp-so/Specs](https://github.com/tapp-so/Specs). Both lines are required, in this order: once a Podfile declares any source, CocoaPods stops adding its default one. The same applies to `Tapp-Adjust` `1.1.28` and later.
+
 ### Android
 
 The Tapp Android SDK and its Adjust adapter are published through JitPack. Add JitPack to the repositories used by your app. In `android/build.gradle`:
@@ -102,12 +111,12 @@ The plugin pins these native SDK versions:
 
 | Platform | Dependency | Version | Pin |
 |---|---|---|---|
-| iOS | `Tapp` | 1.1.24 | SPM `exact: "1.1.24"`; CocoaPods `= 1.1.24` |
-| iOS | `Tapp-Adjust` (SPM product `TappAdjust`) | 1.1.27 | SPM `exact: "1.1.27"`; CocoaPods `= 1.1.27` |
+| iOS | `Tapp` | 1.1.25 | SPM `exact: "1.1.25"`; CocoaPods `= 1.1.25` |
+| iOS | `Tapp-Adjust` (SPM product `TappAdjust`) | 1.1.29 | SPM `exact: "1.1.29"`; CocoaPods `= 1.1.29` |
 | iOS | `Tapp-Networking` | 1.1.7 | SPM `exact: "1.1.7"`; CocoaPods `= 1.1.7` |
-| iOS | Adjust `ios_sdk` | 5.0.1 | SPM `exact: "5.0.1"` (direct); CocoaPods `Adjust = 5.0.1` |
-| iOS | Adjust `adjust_signature_sdk` | 3.47.0 | SPM `exact: "3.47.0"` (direct); within `ios_sdk` 5.0.1's `3.18.0..<4.0.0` range and equal to Android's `strictly 3.47.0` |
-| iOS (transitive, CocoaPods) | `AdjustSignature` pod | not pinned by this plugin | Resolves within `Adjust` 5.0.1's `~> 3.18` |
+| iOS | Adjust `ios_sdk` | 5.8.2 | SPM `exact: "5.8.2"` (direct); CocoaPods `Adjust = 5.8.2` |
+| iOS | Adjust `adjust_signature_sdk` | 5.8.0 | SPM `exact: "5.8.0"` (direct); the exact version `ios_sdk` 5.8.2 requires |
+| iOS (transitive, CocoaPods) | `AdjustSignature` pod | 5.8.0 | Fixed by `Adjust` 5.8.2, which requires exactly `5.8.0` |
 | Android | `com.github.tapp-so.Tapp-Android:Tapp-Adjust` | 1.1.6 | Gradle `implementation` |
 | Android (transitive) | `com.github.tapp-so.Tapp-Android:Tapp-Core` | 1.1.6 | Pulled in by `Tapp-Adjust` |
 | Android (transitive) | `adjust-android` and `adjust-android-webbridge` | 5.0.0 | Pulled in by `Tapp-Adjust` |
@@ -117,9 +126,9 @@ The plugin pins these native SDK versions:
 Notes:
 
 - **Signature SDK pin.** `Tapp-Adjust` requires `adjust-android-signature` with `strictly 3.47.0`. If your app (or another library) depends on a different version of that artifact, Gradle dependency resolution can fail or conflict. Align your app with 3.47.0. The plugin does not override it.
-- **iOS signature SDK.** With Swift Package Manager the plugin pins `adjust_signature_sdk` to `exact: "3.47.0"`, matching Android's `strictly 3.47.0`. `ios_sdk` 5.0.1 accepts `3.18.0..<4.0.0`, so 3.47.0 satisfies it. An earlier unpinned resolve picked 3.67.0.
+- **iOS signature SDK.** `ios_sdk` 5.8.2 requires `adjust_signature_sdk` exactly `5.8.0`, and the plugin pins the same version. This no longer matches Android, which stays on `adjust-android-signature` `strictly 3.47.0` with `adjust-android` 5.0.0.
 - **Android coordinate case.** The core plugin uses `com.github.Tapp-so.Tapp-Android:Tapp-Native`. This plugin uses the lowercase `com.github.tapp-so.Tapp-Android:Tapp-Adjust`, which resolved on JitPack when it was checked.
-- **CocoaPods.** The podspec pins `Adjust` to `= 5.0.1`. It does not pin the `AdjustSignature` pod, which resolves within `Adjust` 5.0.1's `~> 3.18`, so it can differ from the 3.47.0 used with Swift Package Manager and on Android. Prefer Swift Package Manager.
+- **CocoaPods.** The podspec pins `Adjust` to `= 5.8.2`, which in turn requires `AdjustSignature` exactly `5.8.0`, the same version Swift Package Manager uses. Swift Package Manager is still the recommended path.
 
 ## Quick start
 
@@ -591,7 +600,7 @@ None of these is declared as linked to the user or used for tracking (Tapp SDK d
 **The Adjust SDK collects its own data on top of this.** This plugin includes the Adjust SDK through the Tapp Adjust adapters, and the Adjust SDK sends its own data to Adjust. This README lists only the iOS manifest declarations below; consult Adjust's documentation for the rest. The same applies to the Adjust-related APIs the plugin exposes (advertising identifiers, App Tracking Transparency, SKAdNetwork, third-party sharing, and global partner parameters). The host app owns the App Store privacy details (including the App Tracking Transparency and `NSUserTrackingUsageDescription` decisions) and the Google Play Data safety form.
 
 - **Plugin manifest scope.** The plugin's `PrivacyInfo.xcprivacy` covers only the data the bundled Tapp SDK sends, declared as not linked to the user and not used for tracking. This is a deliberate decision. It does not describe the Adjust SDK.
-- **Adjust iOS SDK manifest.** The bundled Adjust iOS SDK 5.0.1 ships its own `PrivacyInfo.xcprivacy` (source: `adjust/ios_sdk` v5.0.1, `Adjust/PrivacyInfo.xcprivacy`). It declares:
+- **Adjust iOS SDK manifest.** The bundled Adjust iOS SDK 5.8.2 ships its own `PrivacyInfo.xcprivacy` (source: `adjust/ios_sdk` v5.8.2, `Adjust/PrivacyInfo.xcprivacy`; unchanged from v5.0.1). It declares:
   - `NSPrivacyTracking` true.
   - Eight tracking domains: `https://consent.adjust.com`, `https://consent.adjust.io`, `https://consent.adjust.net.in`, `https://consent.adjust.world`, `https://consent.adjust.cn`, `https://consent.eu.adjust.com`, `https://consent.tr.adjust.com`, and `https://consent.us.adjust.com`.
   - Device ID, linked to the user and used for tracking (analytics, third-party advertising).
@@ -630,12 +639,12 @@ The plugin's own native logs never print tokens.
 - **Alpha.** Interfaces may change before a stable release.
 - **Link handling is JavaScript-side only.** The plugin does not intercept links natively and does not hook `handleOnNewIntent`; apps pass URLs to `shouldProcess` and `fetchLinkData` themselves. Whether Adjust attribution of opened links on Android needs a native hook is untested.
 - **The web platform is not supported.** Every Adjust method rejects with `UNIMPLEMENTED` there.
-- **Device tests are pending.** No end-to-end test has run on a physical device or with real tokens: deferred links, Universal Links and App Links, cold and warm start, Adjust session tracking, the Android first-resume forwarding, ATT, SKAN, and purchase verification are all unverified.
-- **The iOS side has not been compiled.** The iOS plugin was developed on a Linux machine without the iOS SDK. The Swift files only passed a syntax parse, and the mapping unit tests ran on Linux. The Xcode build, including whether importing `Tapp`, `TappNetworking`, and `TappAdjust` together compiles without ambiguity, and the `xcodebuild` CI job are unverified. Whether the Adjust affiliate is active after `start()` on iOS (for example, `adjustGetSdkVersion` returning a value) is also unverified.
+- **Device tests are incomplete.** On 2026-11-12 the plugin was run on a physical iPhone 13 Pro Max: it started and returned attribution and the Adjust device ID. The SKAN update (`adjustUpdateSkanConversionValue`) timed out because the example app does not include StoreKit. Android was only tested on an emulator. Deferred links, Universal Links and App Links, cold and warm start, Adjust session tracking, the Android first-resume forwarding, ATT, purchase verification, and SKAN (the attempt timed out) are still unverified with this plugin on a device.
+- **The iOS side has been built; no passing CI run is recorded.** On 2026-11-12 the iOS plugin was built with Xcode, importing `Tapp`, `TappNetworking`, and `TappAdjust` together, and ran on a physical iPhone 13 Pro Max, where `adjustGetSdkVersion` returned `ios5.0.1`. The plugin has since moved to Adjust 5.8.2, which has not been run on a device. It was originally developed on a Linux machine without the iOS SDK, where the Swift files only passed a syntax parse and the mapping unit tests ran on Linux. The Capacitor Swift Package Manager builds and the Capacitor iOS example simulator build are recorded as passed on 2026-11-12. The `xcodebuild` CI job compiled the plugin on 2026-11-10 but failed with 6 mapping unit test failures, so a passing CI run is not recorded. That `ios5.0.1` result after `start()` shows the Adjust affiliate was active on iOS.
 - **Android native callbacks may never fire.** In Android `Tapp-Adjust`, `runAdjustCall` swallows local exceptions and the callback is skipped, and the adapter also returns without a callback when no Adjust service is resolved. The related promise (for example `getAdjustAttribution`) can then stay pending. This is native Tapp-Adjust behavior. The plugin's `NOT_STARTED` guard and input validation avoid the known paths, and it adds no timeout. Independently of the adapters, the Adjust SDK itself might not invoke a callback in some conditions on either platform; this has not been observed or tested.
 - **Android Adjust manifest entries are not inspected** (see Privacy).
 - **iOS has no co-install guard** (see "Choose exactly one plugin"). On 2026-11-07 the Android guard was run from the repo root with `CORE_DIR=/workspace/tapp/Tapp-Capacitor JAVA_HOME=<JDK 21> bash .github/ci/build-exclusive-install-host.sh` against tapp-capacitor-sdk at commit b439231 (local checkout): it built a Capacitor 8 host with both plugins, the Android build failed with "Install exactly one of tapp-capacitor-sdk or tapp-adjust-capacitor-sdk.", and the script reported PASS. The `exclusive-install` GitHub Actions job has not run yet. The iOS side was not tested.
-- **CocoaPods:** the podspec pins `Adjust = 5.0.1`, but the `AdjustSignature` pod floats within `~> 3.18` (see Native SDK versions). A CocoaPods build of this plugin has not been run.
+- **CocoaPods:** the podspec pins `Adjust = 5.8.2` and with it `AdjustSignature` `5.8.0` (see Native SDK versions). A CocoaPods build of this plugin has not been run.
 - **No minified release test.** The Adjust adapter ships no Proguard rules and this plugin adds none for it. A minified release build with Adjust has not been tested.
 
 ## License
