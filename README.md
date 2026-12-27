@@ -111,9 +111,9 @@ The plugin pins these native SDK versions:
 
 | Platform | Dependency | Version | Pin |
 |---|---|---|---|
-| iOS | `Tapp` | 1.1.25 | SPM `exact: "1.1.25"`; CocoaPods `= 1.1.25` |
-| iOS | `Tapp-Adjust` (SPM product `TappAdjust`) | 1.1.29 | SPM `exact: "1.1.29"`; CocoaPods `= 1.1.29` |
-| iOS | `Tapp-Networking` | 1.1.7 | SPM `exact: "1.1.7"`; CocoaPods `= 1.1.7` |
+| iOS | `Tapp` | 1.1.26 | SPM `exact: "1.1.26"`; CocoaPods `= 1.1.26` |
+| iOS | `Tapp-Adjust` (SPM product `TappAdjust`) | 1.1.30 | SPM `exact: "1.1.30"`; CocoaPods `= 1.1.30` |
+| iOS | `Tapp-Networking` | 1.1.8 | SPM `exact: "1.1.8"`; CocoaPods `= 1.1.8` |
 | iOS | Adjust `ios_sdk` | 5.8.2 | SPM `exact: "5.8.2"` (direct); CocoaPods `Adjust = 5.8.2` |
 | iOS | Adjust `adjust_signature_sdk` | 5.8.0 | SPM `exact: "5.8.0"` (direct); the exact version `ios_sdk` 5.8.2 requires |
 | iOS (transitive, CocoaPods) | `AdjustSignature` pod | 5.8.0 | Fixed by `Adjust` 5.8.2, which requires exactly `5.8.0` |

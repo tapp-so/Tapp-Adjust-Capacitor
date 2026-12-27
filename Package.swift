@@ -11,10 +11,10 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", "6.0.0"..<"9.0.0"),
-        .package(url: "https://github.com/tapp-so/Tapp-iOS.git", exact: "1.1.25"),
-        .package(url: "https://github.com/tapp-so/Tapp-Networking-iOS.git", exact: "1.1.7"),
-        .package(url: "https://github.com/tapp-so/Tapp-Adjust-iOS.git", exact: "1.1.29"),
-        // Pins match Tapp-Adjust-iOS 1.1.29 (ios_sdk 5.8.2, which requires adjust_signature_sdk 5.8.0).
+        .package(url: "https://github.com/tapp-so/Tapp-iOS.git", exact: "1.1.26"),
+        .package(url: "https://github.com/tapp-so/Tapp-Networking-iOS.git", exact: "1.1.8"),
+        .package(url: "https://github.com/tapp-so/Tapp-Adjust-iOS.git", exact: "1.1.30"),
+        // Pins match Tapp-Adjust-iOS 1.1.30 (ios_sdk 5.8.2, which requires adjust_signature_sdk 5.8.0).
         .package(url: "https://github.com/adjust/ios_sdk.git", exact: "5.8.2"),
         .package(url: "https://github.com/adjust/adjust_signature_sdk.git", exact: "5.8.0")
     ],
